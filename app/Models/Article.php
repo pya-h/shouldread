@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Article extends Model
 {
-    //
+    protected $fillable = ['title', 'category_id', 'url', 'description', 'image_url', 'priority', 'liked', 'read'];
 }
