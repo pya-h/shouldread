@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('title', 32);
-            $table->string('image_url', 256);
+            $table->string('image_url', 2048);
         });
     }
 
