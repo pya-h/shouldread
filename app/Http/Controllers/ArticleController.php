@@ -4,15 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Enums\Priority;
 use App\Models\Article;
+use Illuminate\Support\Facades\Gate;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class ArticleController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $latest_items = Article::latest()->paginate(10);
@@ -20,17 +18,11 @@ class ArticleController extends Controller
         return view('articles.index', ['articles' => $latest_items]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         return view('articles.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -53,33 +45,24 @@ class ArticleController extends Controller
         ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Article $article)
     {
-        return view('articles.show', compact($article));
+        return view('articles.show', compact('article'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(Article $atricle)
     {
-        //
+        return view('articles.edit', compact('article'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Article $article)
     {
-        //
+        if (!empty($request->input('user_id'))) {
+            Gate::authorize('admin_guard');
+        }
+
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         //
