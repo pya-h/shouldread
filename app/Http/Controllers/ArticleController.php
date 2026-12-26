@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\Priority;
 use App\Models\Article;
-use Illuminate\Support\Facades\Gate;
 use Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class ArticleController extends Controller
@@ -57,14 +57,28 @@ class ArticleController extends Controller
 
     public function update(Request $request, Article $article)
     {
-        if (!empty($request->input('user_id'))) {
+        if (! empty($request->input('user_id'))) {
             Gate::authorize('admin_guard');
         }
+        $validated = $request->validate([
+            'title' => 'sometimes|required|string|min:3|max:256',
+            'url' => 'sometimes|required|url',
+            'description' => 'sometimes|nullable|max:1024',
+            'image_url' => 'sometimes|nullable|url',
+            'category_id' => 'sometimes|integer|exists:categories,id',
+            'liked' => 'sometimes|boolean',
+            'priority' => ['sometimes', Rule::enum(Priority::class)],
+            'read' => 'sometimes|boolean',
+        ]);
+        $article->update($validated);
 
+        return redirect()->route('articles.show', $article)->with(['success' => "Article#$article->id updated."]);
     }
 
-    public function destroy(string $id)
+    public function destroy(Article $article)
     {
-        //
+        $article->delete();
+
+        return redirect()->route('articles.index')->with(['success' => 'Article successfully deleted.', 'deleted' => $article]);
     }
 }
