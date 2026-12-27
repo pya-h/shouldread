@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <a href="{{ route('articles.create') }}" class="btn btn-primary mv-3">Add Article</a>
+    <a href="{{ route('articles.create') }}" class="btn btn-primary my-3">Add Article</a>
 
     <table class="table table-bordered">
         <thead>

@@ -28,7 +28,7 @@ class ArticleController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|min:3|max:256',
             'url' => 'required|string|url',
-            'description' => 'nullable|max:1024',
+            'description' => 'nullable|max:1024|min:5',
             'image_url' => 'nullable|url',
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')], // 'or : 'exists:categories,id'
             'liked' => 'nullable|boolean',
@@ -37,6 +37,10 @@ class ArticleController extends Controller
         ]);
         $validated['user_id'] = Auth::id(); // auth()->id()
 
+        if ($validated['user_id'] === null) {
+            $validated['user_id'] = 1; // admin // TODO: Remove this if clause; this is just temp until i wire the user and authentication to the app.
+        }
+        echo $validated['user_id'];
         $article = Article::create($validated); // TODO: Setup hasMany relation for the User model and use that to create articles ...
 
         return redirect()->route('articles.index')->with([
@@ -63,7 +67,7 @@ class ArticleController extends Controller
         $validated = $request->validate([
             'title' => 'sometimes|required|string|min:3|max:256',
             'url' => 'sometimes|required|url',
-            'description' => 'sometimes|nullable|max:1024',
+            'description' => 'sometimes|nullable|max:1024|min:5',
             'image_url' => 'sometimes|nullable|url',
             'category_id' => 'sometimes|integer|exists:categories,id',
             'liked' => 'sometimes|boolean',
