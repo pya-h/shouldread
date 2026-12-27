@@ -3,38 +3,38 @@
 
     <form action="{{ route('articles.store') }}" method="POST">
         @csrf
-        <div>
-            <div class="mb-3">
+        <div class="container">
+            <div class="row mb-3">
 
-                <label>Title</label>
-                <input class="form-control" type="text" name="title" value="{{ old('title') }}">
+                <label class="col-3 col-md-2 col-lg-1 my-auto">Title</label>
+                <input class="col form-control" type="text" name="title" value="{{ old('title') }}">
                 @error('title')
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div class="mb-3">
+            <div class="row mb-3">
 
-                <label>URL</label>
-                <input type="url" class="form-control" name="url" value="{{ old('url') }}">
+                <label class="col-3 col-md-2 col-lg-1 my-auto">URL</label>
+                <input type="url" class="col form-control" name="url" value="{{ old('url') }}">
                 @error('url')
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div class="mb-3">
+            <div class="row mb-3">
 
-                <label>Description</label>
-                <textarea class="form-control" name="description">{{ old('description') }}</textarea>
+                <label class="col-3 col-md-2 col-lg-1 my-auto">Description</label>
+                <textarea class="col form-control" name="description">{{ old('description') }}</textarea>
                 @error('description')
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
 
-            <div class="mv-3">
+            <div class="row mb-3">
 
-                <label>Priority</label>
-                <select name="priority" class="form-control">
+                <label class="col-3 col-md-2 col-lg-1 my-auto">Priority</label>
+                <select name="priority" class="col form-control">
                     @foreach ($priorities as $priority)
                         <option value="{{ $priority->value }}" @selected(old('priority') === $priority->value)>
                             {{ $priority->name }}
@@ -46,10 +46,10 @@
                 @enderror
             </div>
 
-            <div class="mb-3">
+            <div class="row mb-3">
 
-                <label>Category</label>
-                <select name="category_id" class="form-control">
+                <label class="col-3 col-md-2 col-lg-1 my-auto">Category</label>
+                <select name="category_id" class="col form-control">
                     @forelse ($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('category_id') === $category->id)>
                             {{ $category->title }}
@@ -60,10 +60,12 @@
                     @endforelse
                 </select>
             </div>
+            <div class="row mt-3">
+                <div class="col-lg-8 col-md-6 col-0"></div>
+                <a href="{{ route('articles.index')}}" class="col btn btn-warning mx-1">Cancel</a> 
+                {{-- TODO: Better to route to previous page instead of index everytime --}}
+                <button type="submit" class="col btn btn-success">Add</button>
+            </div>
         </div>
-        <button type="submit" class="btn btn-success">Add</button>
-        <a href="{{ route('articles.index')}}" class="btn btn-warning mx-1">Cancel</a> {{-- TODO: Better to route to
-        previouse
-        page instead of index everytime --}}
     </form>
 @endsection
