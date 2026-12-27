@@ -15,7 +15,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($articles as $article)
+            @forelse ($articles as $article)
                 <tr>
                     <td>{{ $article->id }}</td>
                     <td href="{{ $article->url }}">{{ $article->title }}</td>
@@ -33,7 +33,13 @@
                         </form>
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="6">Nothing yet...</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
+
+    {{ $articles->links() }}
 @endsection

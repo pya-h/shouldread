@@ -20,7 +20,7 @@ class ArticleController extends Controller
 
     public function create()
     {
-        return view('articles.create');
+        return view('articles.create', ['priorities' => Priority::cases()]);
     }
 
     public function store(Request $request)
