@@ -38,7 +38,7 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        <a href="{{ route('articles.show', $article) }}" class="btn btn-secondary btn-sm">
+                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-secondary btn-sm">
                             <x-fas-circle-info style="color:lightgray; width: 1rem; height: 1rem;" />
                         </a>
                         <form action="{{ route('articles.destroy', $article) }}}}" method="POST" class="d-inline">

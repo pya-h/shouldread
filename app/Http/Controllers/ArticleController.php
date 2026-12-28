@@ -51,10 +51,10 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        return view('articles.show', compact('article'));
+        return view('articles.show', compact('article')); // TODO: Design this later, with section to load the whole article too.
     }
 
-    public function edit(Article $atricle)
+    public function edit(Article $article)
     {
         return view('articles.edit', compact('article'));
     }
