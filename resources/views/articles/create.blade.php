@@ -62,7 +62,7 @@
             </div>
             <div class="row mt-3">
                 <div class="col-lg-8 col-md-6 col-0"></div>
-                <a href="{{ route('articles.index')}}" class="col btn btn-warning mx-1">Cancel</a> 
+                <a href="{{ route('articles.index')}}" class="col btn btn-warning mx-1">Cancel</a>
                 {{-- TODO: Better to route to previous page instead of index everytime --}}
                 <button type="submit" class="col btn btn-success">Add</button>
             </div>
