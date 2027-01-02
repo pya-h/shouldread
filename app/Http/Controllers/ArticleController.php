@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Priority;
 use App\Models\Article;
+use App\Models\Category;
 use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -14,13 +15,17 @@ class ArticleController extends Controller
     public function index()
     {
         $latest_items = Article::latest()->paginate(10);
+        $categories = Category::orderBy('title')->get();
 
-        return view('articles.index', ['articles' => $latest_items]);
+        return view('articles.index', ['articles' => $latest_items, 'categories' => $categories]);
     }
 
     public function create()
     {
-        return view('articles.create', ['priorities' => Priority::cases()]);
+        return view('articles.create', [
+            'priorities' => Priority::cases(),
+            'categories' => Category::orderBy('title')->get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -40,7 +45,6 @@ class ArticleController extends Controller
         if ($validated['user_id'] === null) {
             $validated['user_id'] = 1; // admin // TODO: Remove this if clause; this is just temp until i wire the user and authentication to the app.
         }
-        echo $validated['user_id'];
         $article = Article::create($validated); // TODO: Setup hasMany relation for the User model and use that to create articles ...
 
         return redirect()->route('articles.index')->with([
@@ -51,12 +55,15 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
-        return view('articles.show', compact('article')); // TODO: Design this later, with section to load the whole article too.
+        // TODO: Design a dedicated show view later, with section to load the whole article too.
+        return $this->edit($article);
     }
 
     public function edit(Article $article)
     {
-        return view('articles.edit', compact('article'));
+        $priorities = Priority::cases();
+        $categories = Category::orderBy('title')->get();
+        return view('articles.edit', compact('article', 'priorities', 'categories'));
     }
 
     public function update(Request $request, Article $article)

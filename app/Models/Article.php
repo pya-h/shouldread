@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Priority;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -21,4 +22,10 @@ use Illuminate\Database\Eloquent\Model;
 class Article extends Model
 {
     protected $fillable = ['user_id', 'title', 'category_id', 'url', 'description', 'image_url', 'priority', 'liked', 'read'];
+
+    protected $casts = [
+        'priority' => Priority::class,
+        'liked' => 'boolean',
+        'read' => 'boolean',
+    ];
 }
